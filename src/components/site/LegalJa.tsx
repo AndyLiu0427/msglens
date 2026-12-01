@@ -2,7 +2,7 @@ import { SITE } from "@/lib/site";
 import { BILLING_ENABLED } from "@/lib/billing";
 
 // One date per document: a change to one must not re-date the other.
-export const PRIVACY_UPDATED_JA = "2026 年 10 月 6 日";
+export const PRIVACY_UPDATED_JA = "2026 年 12 月 2 日";
 export const TERMS_UPDATED_JA = "2026 年 10 月 29 日";
 
 export function PrivacyJa() {
@@ -32,7 +32,7 @@ export function PrivacyJa() {
         <li>閲覧のみを行ったメッセージに含まれるメールアドレス、氏名、その他の個人データ。</li>
       </ul>
       <p>
-        ビューアが送信するものは 1 つだけであり、その内容を正確にご説明します。ファイルを開いた際に、そのファイルの形式（<code>msg</code>、<code>eml</code>、<code>tnef</code>）と解析に成功したかどうかを記録するイベントが 1 件送信されます。ファイル名、サイズ、内容は一切含まれません。このイベントは、どの形式で解析が失敗しているかを把握するためのものであり、ビューアが行う唯一のリクエストです。
+        ビューアが送信するものは 1 つだけであり、その内容を正確にご説明します。ファイルを開いた際に、そのファイルの形式（<code>msg</code>、<code>eml</code>、<code>tnef</code>）と解析に成功したかどうかを記録するイベントが 1 件、<strong>Mixpanel</strong> に送信されます。訪問ごとに新しく生成され、タブを閉じると破棄される識別子も含まれます。ファイル名、サイズ、内容は一切含まれません。このイベントは、どの形式で解析が失敗しているかを把握するためのものであり、ビューアが行う唯一のリクエストです。
       </p>
       <p>
         <strong>ファイルそのものがお使いのタブの外に出ることは引き続きありません。</strong>
@@ -41,7 +41,7 @@ export function PrivacyJa() {
 
       <h2>計測の対象と場所</h2>
       <p>
-        計測を行う場所は 2 つあり、いずれもビューアではありません。
+        上記のビューアのイベント 1 件を除くと、計測を行う場所は 2 つです。
       </p>
       <p>
         <strong>料金ページ</strong>では 2 つの計測ツールを読み込みます。購入ボタンを押したものの手続きを完了しなかった方がどれだけいるか、という確認すべき問いがあるのはこのページだけだからです。

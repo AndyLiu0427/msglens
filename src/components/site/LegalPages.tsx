@@ -7,8 +7,8 @@ import { BILLING_ENABLED } from "@/lib/billing";
 import { PRIVACY_UPDATED_JA, PrivacyJa, TERMS_UPDATED_JA, TermsJa } from "./LegalJa";
 
 // One date per document: a change to one must not re-date the other.
-const PRIVACY_UPDATED = "6 October 2026";
-const PRIVACY_UPDATED_ZH = "2026 年 10 月 6 日";
+const PRIVACY_UPDATED = "2 December 2026";
+const PRIVACY_UPDATED_ZH = "2026 年 12 月 2 日";
 const TERMS_UPDATED = "29 October 2026";
 const TERMS_UPDATED_ZH = "2026 年 10 月 29 日";
 
@@ -114,10 +114,11 @@ function PrivacyEn() {
       </ul>
       <p>
         The viewer sends one thing, and it is worth being exact about what: when a file is
-        opened, a single event records its format — <code>msg</code>, <code>eml</code>,{" "}
-        <code>tnef</code> — and whether it parsed. Not its name, not its size, none of its
-        contents. It exists so we know which formats fail, and it is the only request the
-        viewer makes.
+        opened, a single event goes to <strong>Mixpanel</strong>. It records the format (
+        <code>msg</code>, <code>eml</code> or <code>tnef</code>) and whether it parsed, with an
+        identifier that is generated fresh for the visit and discarded when the tab closes.
+        Not the file name, not its size, none of its contents. It exists so we know which
+        formats fail, and it is the only request the viewer makes.
       </p>
       <p>
         <strong>The file itself still never leaves your tab</strong>, and that is still
@@ -128,7 +129,7 @@ function PrivacyEn() {
 
       <h2>What is measured, and where</h2>
       <p>
-        Two places, neither of them the viewer.
+        Apart from the one viewer event described above, two places.
       </p>
       <p>
         <strong>The pricing page</strong> loads two measurement tools, because it is the one
@@ -348,8 +349,9 @@ function PrivacyZh() {
       </ul>
 
             <p>
-        檢視器會送出一件事,值得把它講精確:開啟檔案時,一筆事件記錄它的格式 ——
-        <code>msg</code>、<code>eml</code>、<code>tnef</code> —— 以及有沒有解析成功。
+        檢視器會送出一件事,值得把它講精確:開啟檔案時,會有一筆事件送到{" "}
+        <strong>Mixpanel</strong>,記錄它的格式(<code>msg</code>、<code>eml</code> 或{" "}
+        <code>tnef</code>)以及有沒有解析成功,另外附上一個每次造訪重新產生、關閉分頁就丟棄的識別碼。
         不含檔名、不含大小、不含任何內容。它存在的目的是讓我們知道哪些格式會失敗,
         而且那是檢視器唯一發出的請求。
       </p>
@@ -360,7 +362,7 @@ function PrivacyZh() {
       </p>
 
       <h2>我們測量什麼、在哪裡測量</h2>
-      <p>兩個地方,都不是檢視器。</p>
+      <p>除了上面那一筆檢視器事件,還有兩個地方。</p>
       <p>
         <strong>定價頁</strong>會載入兩個測量工具,因為那是唯一有值得一問的問題的頁面:
         有多少人按了購買按鈕卻沒有完成。
