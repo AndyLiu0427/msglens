@@ -146,7 +146,7 @@ export function useMessages(t: Dictionary) {
         } catch (err) {
           track(
             "viewer_file_opened",
-            { source_format: file.name.split(".").pop()?.toLowerCase() ?? "unknown", ok: false },
+            { source_format: knownExtension(file.name), ok: false },
             crypto.randomUUID(),
           );
           // Surface the underlying cause. The user-facing message is
@@ -187,7 +187,10 @@ export function useMessages(t: Dictionary) {
             undefined,
             reportable
               ? {
-                  extension: (file.name.split(".").pop() ?? "").slice(0, 12).toLowerCase(),
+                  // No dot means no extension; never fall back to the name itself.
+                  extension: file.name.includes(".")
+                    ? file.name.slice(file.name.lastIndexOf(".") + 1).slice(0, 12).toLowerCase()
+                    : "",
                   sizeBytes: file.size,
                   errorName: err instanceof Error ? err.name : "Unknown",
                   errorMessage: redactName(
@@ -285,4 +288,14 @@ export function useMessages(t: Dictionary) {
     dismissError,
     progress,
   };
+}
+
+/**
+ * The extension, only when it is one the viewer accepts. Anything else is "other",
+ * so a name without a dot ("RE Offer - Jane Doe") is never sent in its place.
+ */
+export function knownExtension(name: string): string {
+  const dot = name.lastIndexOf(".");
+  const ext = dot === -1 ? "" : name.slice(dot + 1).toLowerCase();
+  return ["msg", "eml", "dat"].includes(ext) ? ext : "other";
 }
