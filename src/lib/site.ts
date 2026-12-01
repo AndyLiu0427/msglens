@@ -95,6 +95,9 @@ export const DATE_LOCALE: Record<Locale, string> = { en: "en-GB", zh: "zh-TW", j
  * URLs in the sitemap are byte-identical to the canonical tags on the pages
  * they point at. A mismatch here reads to a crawler as two distinct URLs.
  */
+/** The social card, src/app/og-image.png. */
+export const OG_SIZE = { width: 1200, height: 630 };
+
 export function localizedUrl(path: string, locale: Locale): string {
   const clean = path === "/" ? "" : path.replace(/^\/|\/$/g, "");
   const prefix = locale === DEFAULT_LOCALE ? "" : `/${locale}`;

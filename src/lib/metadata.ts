@@ -1,5 +1,47 @@
 import type { Metadata } from "next";
-import { DEFAULT_LOCALE, HREFLANG, LOCALES, localizedUrl, OG_LOCALE, SITE, type Locale } from "./site";
+import { DEFAULT_LOCALE, HREFLANG, LOCALES, localizedUrl, OG_LOCALE, OG_SIZE, SITE, type Locale } from "./site";
+
+/** Set on every page: a page's own openGraph replaces its parent's, image included. */
+const OG_IMAGE = {
+  url: `${SITE.url}/og-image.png`,
+  ...OG_SIZE,
+  type: "image/png",
+  alt: "MsgLens: open Outlook .msg files in your browser",
+};
+
+/**
+ * The person and the operator behind the site, one entity each.
+ *
+ * The same @id on every page lets search and AI systems join the author of
+ * each guide, the publisher of the app and the About page into one entity.
+ */
+const PERSON = {
+  "@type": "Person",
+  "@id": `${SITE.url}/#andy-liu`,
+  name: "Andy Liu",
+  url: `${SITE.url}/about/`,
+  sameAs: ["https://github.com/AndyLiu0427"],
+  knowsAbout: [
+    "Outlook .msg file format (MS-OXMSG)",
+    "Compressed RTF (MS-OXRTFCP)",
+    "MIME and .eml email files",
+    "TNEF and winmail.dat",
+  ],
+};
+
+const ORGANIZATION = {
+  "@type": "Organization",
+  "@id": `${SITE.url}/#organization`,
+  name: SITE.operator,
+  url: `${SITE.url}/`,
+  logo: {
+    "@type": "ImageObject",
+    url: `${SITE.url}/brand/msglens-logo-512.png`,
+    width: 512,
+    height: 512,
+  },
+  founder: PERSON,
+};
 
 interface PageMetaInput {
   locale: Locale;
@@ -47,11 +89,13 @@ export function pageMetadata({
       title: fullTitle,
       description,
       locale: OG_LOCALE[locale],
+      images: [OG_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
       title: fullTitle,
       description,
+      images: [OG_IMAGE],
     },
     robots: {
       index: true,
@@ -94,6 +138,7 @@ export function softwareSchema(locale: Locale, description: string) {
     // The public source of this same app: lets search and AI systems tie the
     // two together, and makes the "nothing is uploaded" claim checkable.
     sameAs: [SITE.repo, SITE.npm],
+    publisher: ORGANIZATION,
     featureList: [
       "Open Outlook .msg files without Outlook",
       "Open .eml files",
@@ -113,7 +158,7 @@ export function websiteSchema(locale: Locale) {
     name: SITE.name,
     url: localizedUrl("/", locale),
     inLanguage: HREFLANG[locale],
-    publisher: { "@type": "Organization", name: SITE.operator },
+    publisher: ORGANIZATION,
   };
 }
 
@@ -154,19 +199,11 @@ export function aboutSchema(locale: Locale, description: string) {
     description,
     inLanguage: HREFLANG[locale],
     mainEntity: {
-      "@type": "Person",
-      name: "Andy Liu",
+      ...PERSON,
       // The operator, not an employee of anything — stated plainly on the page.
       jobTitle: "Independent developer",
       email: `mailto:${SITE.contactEmail}`,
-      worksFor: {
-        "@type": "Organization",
-        name: SITE.operator,
-        // localizedUrl, not SITE.url: the latter has no trailing slash and
-        // therefore 308-redirects. A schema URL that redirects is the same
-        // sloppiness this change set exists to remove.
-        url: localizedUrl("/", locale),
-      },
+      worksFor: ORGANIZATION,
     },
   };
 }
@@ -181,9 +218,7 @@ export function contactSchema(locale: Locale, description: string) {
     description,
     inLanguage: HREFLANG[locale],
     mainEntity: {
-      "@type": "Organization",
-      name: SITE.operator,
-      url: localizedUrl("/", locale),
+      ...ORGANIZATION,
       email: `mailto:${SITE.contactEmail}`,
       contactPoint: {
         "@type": "ContactPoint",
@@ -220,8 +255,8 @@ export function articleSchema(
     inLanguage: HREFLANG[locale],
     ...(input.datePublished ? { datePublished: input.datePublished } : {}),
     ...(input.dateModified ? { dateModified: input.dateModified } : {}),
-    author: { "@type": "Person", name: "Andy Liu", url: localizedUrl("/about", locale) },
-    publisher: { "@type": "Organization", name: SITE.operator, url: localizedUrl("/", locale) },
+    author: PERSON,
+    publisher: ORGANIZATION,
   };
 }
 

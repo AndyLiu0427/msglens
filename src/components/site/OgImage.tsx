@@ -1,11 +1,8 @@
 import { ImageResponse } from "next/og";
-import { SITE } from "@/lib/site";
-
-export const OG_SIZE = { width: 1200, height: 630 };
-export const OG_CONTENT_TYPE = "image/png";
+import { OG_SIZE, SITE } from "@/lib/site";
 
 /**
- * Shared social-card renderer, generated once per locale at build time.
+ * Shared social-card renderer, generated once at build time (src/app/og-image.png).
  *
  * Deliberately Latin-only, including on the Chinese pages: Satori needs an
  * embedded font for every glyph it draws, and shipping a multi-megabyte CJK
