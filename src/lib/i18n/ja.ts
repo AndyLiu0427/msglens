@@ -446,5 +446,6 @@ export const ja: Dictionary = {
     button: "無料の .msg ビューアを開く",
     faqHeading: "よくある質問",
     related: "関連ガイド",
+    feedback: "誤りや、このページに足りない情報があればメールでお知らせください",
   },
 };

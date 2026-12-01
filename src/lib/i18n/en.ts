@@ -446,6 +446,7 @@ export const en = {
     button: "Open the free .msg viewer",
     faqHeading: "Common questions",
     related: "Related guides",
+    feedback: "Found a mistake, or something this page should cover? Email us",
   },
 } as const;
 

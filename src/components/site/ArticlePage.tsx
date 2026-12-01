@@ -192,6 +192,15 @@ export function ArticlePage({
           )}
         </Prose>
       </div>
+
+      <p className="mt-8 text-[13.5px] text-ink-subtle">
+        <a
+          href={`mailto:${SITE.contactEmail}?subject=${encodeURIComponent(`Feedback: ${title}`)}`}
+          className="underline underline-offset-2 hover:text-ink"
+        >
+          {t.cta.feedback}
+        </a>
+      </p>
     </>
   );
 

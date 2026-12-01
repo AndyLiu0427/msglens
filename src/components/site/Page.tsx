@@ -98,6 +98,10 @@ export function Prose({ children }: { children: ReactNode }) {
         "[&_table]:mb-4 [&_table]:w-full [&_table]:border-collapse [&_table]:text-[14px]",
         "[&_th]:border-b [&_th]:border-line [&_th]:px-3 [&_th]:py-2 [&_th]:text-left [&_th]:font-semibold [&_th]:text-ink",
         "[&_td]:border-b [&_td]:border-line [&_td]:px-3 [&_td]:py-2 [&_td]:align-top",
+        "[&_figure]:my-6 [&_figure_img]:h-auto [&_figure_img]:w-full [&_figure_img]:rounded-lg [&_figure_img]:border [&_figure_img]:border-line",
+        "[&_figcaption]:mt-2 [&_figcaption]:text-[13px] [&_figcaption]:text-ink-subtle",
+        "[&_pre]:mb-4 [&_pre]:overflow-x-auto [&_pre]:rounded-lg [&_pre]:bg-surface-sunken [&_pre]:p-4 [&_pre]:text-[13px] [&_pre]:leading-relaxed",
+        "[&_pre_code]:bg-transparent [&_pre_code]:p-0",
       ].join(" ")}
     >
       {children}

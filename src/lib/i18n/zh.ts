@@ -438,5 +438,6 @@ export const zh: Dictionary = {
     button: "開啟免費 .msg 線上檢視器",
     faqHeading: "常見問題",
     related: "相關教學",
+    feedback: "發現錯誤,或希望這頁補充什麼?寫信告訴我們",
   },
 };
