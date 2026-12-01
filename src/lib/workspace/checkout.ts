@@ -13,7 +13,6 @@
  */
 
 import { PADDLE, PLANS, type PlanId } from "@/lib/billing";
-import { sessionId } from "@/lib/analytics";
 
 const SDK = "https://cdn.paddle.com/paddle/v2/paddle.js";
 
@@ -130,10 +129,7 @@ export async function openCheckout(
   const paddle = await loadPaddle();
   paddle.Checkout.open({
     items: [{ priceId, quantity: 1 }],
-    // The session id rides along so the webhook's purchase event lands on the
-    // same Mixpanel profile as the click that started it. Without it the funnel
-    // is two disconnected numbers and checkout abandonment is invisible.
-    customData: { user_id: user.id, session_id: sessionId() },
+    customData: { user_id: user.id },
     // Prefilled, but Paddle still lets it be changed — the receipt should go
     // wherever the buyer wants it, which is not necessarily their Google login.
     customer: { email: user.email },

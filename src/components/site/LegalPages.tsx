@@ -113,64 +113,43 @@ function PrivacyEn() {
         <li>Email addresses, names or any other personal data from messages you only view.</li>
       </ul>
       <p>
-        The viewer sends one thing, and it is worth being exact about what: when a file is
-        opened, a single event goes to <strong>Mixpanel</strong>. It records the format (
-        <code>msg</code>, <code>eml</code> or <code>tnef</code>) and whether it parsed, with a
-        random identifier made for that one event and never stored, so two events cannot be
-        linked to each other or to anything else.
-        Not the file name, not its size, none of its contents. It exists so we know which
-        formats fail, and it is the only request the viewer makes.
+        The viewer sends nothing. Opening a file makes no request of any kind: no event, no
+        count, no file. We do not know how many files are opened here, and we do not try to.
       </p>
       <p>
-        <strong>The file itself still never leaves your tab</strong>, and that is still
-        checkable: open the Network tab and open a file. You will see one small event go out
-        and no request carrying the file. Turn your connection off and the viewer keeps
-        working, because parsing never needed the network.
+        <strong>The file never leaves your tab</strong>, and that is checkable: open the
+        Network tab, then open a file, and watch. Nothing new is sent. Turn your connection
+        off and the viewer keeps working, because parsing never needed the network.
       </p>
 
       <h2>What is measured, and where</h2>
       <p>
-        Apart from the one viewer event described above, two places.
+        Not the viewer.
       </p>
       <p>
-        <strong>The pricing page</strong> loads two measurement tools, because it is the one
-        page with a question worth asking about it: how many people press a buy button and
-        do not finish.
+        <strong>The workspace</strong> keeps a count of how often each saved file is opened,
+        in its own database, so we can tell a workspace that is used from one that was filled
+        once and left. The count stays on our server and goes to no third party.
       </p>
       <p>
-        <strong>The workspace</strong> reports two things from the server, and only for
-        files you chose to save: that a file was saved, and that a saved file was opened.
-        Each carries its format, its size and your account id — nothing about the message
-        itself, no subject, no sender, no contents. This is a count of actions the server
-        already performs on your behalf; it stores these files and serves them back, so
-        counting the request sees nothing it did not already see. Nothing is reported for a
-        file you only view without saving.
+        <strong>The pricing page</strong> can load one measurement tool, because it is the one
+        page with a question worth asking about it: how many people press a buy button and do
+        not finish.
       </p>
       <ul>
         <li>
-          <strong>Mixpanel</strong> receives four events: that the page was viewed, that a
-          plan button was pressed, and whether the checkout then opened or failed. Each
-          carries the plan name and an identifier that is generated fresh for the visit and
-          discarded when the tab closes. No email address, no account id, nothing that
-          survives the session.
-        </li>
-        <li>
-          <strong>Hotjar</strong> records how the page is used — scrolling, clicks, mouse
+          <strong>Hotjar</strong> records how the page is used: scrolling, clicks, mouse
           movement. It is scoped to the pricing page for the reason above: it captures the
           screen, and no screen with a message on it will ever have it loaded.
         </li>
       </ul>
       <p>
-        Both are third parties with their own policies (
-        <a href="https://mixpanel.com/legal/privacy-policy/" target="_blank" rel="noopener noreferrer">
-          Mixpanel
-        </a>
-        ,{" "}
+        Hotjar is a third party with its own{" "}
         <a href="https://www.hotjar.com/legal/policies/privacy/" target="_blank" rel="noopener noreferrer">
-          Hotjar
+          privacy policy
         </a>
-        ). Blocking them changes nothing about what the site does — the prices, the checkout
-        and the viewer all work with both blocked.
+        . Blocking it changes nothing about what the site does: the prices, the checkout and
+        the viewer all work with it blocked.
       </p>
 
       <h2>If you sign in and save files</h2>
@@ -349,54 +328,37 @@ function PrivacyZh() {
         <li>你僅供閱覽的郵件中的電子郵件地址、姓名或其他個人資料。</li>
       </ul>
 
-            <p>
-        檢視器會送出一件事,值得把它講精確:開啟檔案時,會有一筆事件送到{" "}
-        <strong>Mixpanel</strong>,記錄它的格式(<code>msg</code>、<code>eml</code> 或{" "}
-        <code>tnef</code>)以及有沒有解析成功,另外附上一個只為這筆事件產生、不會被保存的隨機識別碼,因此兩筆事件之間、或事件與其他資料之間都無法串連。
-        不含檔名、不含大小、不含任何內容。它存在的目的是讓我們知道哪些格式會失敗,
-        而且那是檢視器唯一發出的請求。
+      <p>
+        檢視器不會送出任何東西。開啟檔案不會發出任何請求:沒有事件、沒有計數、沒有檔案。
+        我們不知道這裡開過多少檔案,也不打算知道。
       </p>
       <p>
-        <strong>檔案本身仍然不會離開你的分頁</strong>,而這件事仍然可以驗證:打開 Network
-        分頁再開一個檔案,你會看到一筆很小的事件送出,以及沒有任何請求夾帶那個檔案。
-        把網路關掉,檢視器照常運作,因為解析從來就不需要網路。
+        <strong>檔案不會離開你的分頁</strong>,而這件事可以驗證:打開 Network 分頁,再開一個
+        檔案,觀察一下,不會有任何新的請求送出。把網路關掉,檢視器照常運作,因為解析從來就不需要網路。
       </p>
 
       <h2>我們測量什麼、在哪裡測量</h2>
-      <p>除了上面那一筆檢視器事件,還有兩個地方。</p>
+      <p>不在檢視器。</p>
       <p>
-        <strong>定價頁</strong>會載入兩個測量工具,因為那是唯一有值得一問的問題的頁面:
-        有多少人按了購買按鈕卻沒有完成。
+        <strong>工作區</strong>會在自己的資料庫裡記錄每個已儲存檔案被開啟的次數,讓我們分辨
+        一個工作區是持續在用,還是存過一次就沒再回來。這個數字只留在我們的伺服器上,不會送給任何第三方。
       </p>
       <p>
-        <strong>工作區</strong>由伺服器回報兩件事,而且只針對你主動儲存的檔案:檔案被
-        儲存了、儲存的檔案被開啟了。每筆帶有格式、大小與你的帳號 id —— 不含郵件本身的
-        任何內容,沒有主旨、沒有寄件者、沒有內文。這只是統計伺服器本來就代你執行的動作:
-        它儲存這些檔案、也把檔案送回給你,所以統計這個請求並沒有看到它原本看不到的東西。
-        只檢視而未儲存的檔案不會產生任何回報。
+        <strong>定價頁</strong>可能會載入一個測量工具,因為那是唯一有值得一問的問題的頁面:
+        有多少人按了購買按鈕卻沒有完成。
       </p>
       <ul>
         <li>
-          <strong>Mixpanel</strong> 會收到四個事件:頁面被開啟、方案按鈕被按下,以及結帳
-          隨後是開啟了還是失敗了。每個事件帶有方案名稱,以及一組每次造訪重新產生、分頁
-          關閉即丟棄的識別碼。沒有 email、沒有帳號 id,沒有任何跨造訪留存的東西。
-        </li>
-        <li>
-          <strong>Hotjar</strong> 記錄這頁怎麼被使用 —— 捲動、點擊、滑鼠移動。之所以只用在
+          <strong>Hotjar</strong> 記錄這頁怎麼被使用:捲動、點擊、滑鼠移動。之所以只用在
           定價頁,理由同上:它會擷取畫面,而任何可能出現郵件內容的畫面都不會載入它。
         </li>
       </ul>
       <p>
-        兩者都是第三方,各有自己的政策(
-        <a href="https://mixpanel.com/legal/privacy-policy/" target="_blank" rel="noopener noreferrer">
-          Mixpanel
-        </a>
-        、
+        Hotjar 是第三方,有自己的
         <a href="https://www.hotjar.com/legal/policies/privacy/" target="_blank" rel="noopener noreferrer">
-          Hotjar
+          隱私權政策
         </a>
-        )。把它們擋掉不會改變本站的任何功能 —— 價格、結帳與檢視器在兩者都被擋的情況下
-        都正常運作。
+        。把它擋掉不會改變本站的任何功能:價格、結帳與檢視器在它被擋的情況下都正常運作。
       </p>
 
 <h2>如果你登入並儲存檔案</h2>

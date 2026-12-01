@@ -8,7 +8,6 @@ import {
   UnsupportedFileError,
   WrongFormatError,
 } from "./parse";
-import { track } from "@/lib/analytics";
 import { htmlToText } from "./sanitize";
 import { formatBytes } from "./mime";
 import type { ParsedEmail } from "./types";
@@ -123,32 +122,7 @@ export function useMessages(t: Dictionary) {
             email.bodyText ||
             (email.bodyKind === "html" ? htmlToText(email.body) : email.body);
           parsed.push(email);
-          /**
-           * The one event the viewer sends.
-           *
-           * Format and whether it parsed — nothing else. Not the name, which
-           * for a real message is "RE Offer - <a person>.msg" and identifies
-           * someone on its own; not the size, which fingerprints a specific
-           * file; not the contents, ever.
-           *
-           * This is a real cost and worth naming: until now the viewer made no
-           * request at all, and that was checkable in the Network tab. It is
-           * not any more. What survives is that the file itself still never
-           * leaves the tab, and that remains checkable the same way.
-           */
-          // A fresh id per event, not the visit id: checkout sends the visit id to Paddle
-          // next to the user id, and a viewer event must never be joinable to a buyer.
-          track(
-            "viewer_file_opened",
-            { source_format: email.sourceFormat ?? "unknown", ok: true },
-            crypto.randomUUID(),
-          );
         } catch (err) {
-          track(
-            "viewer_file_opened",
-            { source_format: knownExtension(file.name), ok: false },
-            crypto.randomUUID(),
-          );
           // Surface the underlying cause. The user-facing message is
           // deliberately vague, but without this a parse failure is
           // undiagnosable from a bug report — only the file name comes back,
@@ -288,14 +262,4 @@ export function useMessages(t: Dictionary) {
     dismissError,
     progress,
   };
-}
-
-/**
- * The extension, only when it is one the viewer accepts. Anything else is "other",
- * so a name without a dot ("RE Offer - Jane Doe") is never sent in its place.
- */
-export function knownExtension(name: string): string {
-  const dot = name.lastIndexOf(".");
-  const ext = dot === -1 ? "" : name.slice(dot + 1).toLowerCase();
-  return ["msg", "eml", "dat"].includes(ext) ? ext : "other";
 }

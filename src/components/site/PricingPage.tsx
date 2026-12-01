@@ -8,7 +8,7 @@ import { format, getDictionary } from "@/lib/i18n";
 import { breadcrumbSchema } from "@/lib/metadata";
 import { localizedPath, type Locale } from "@/lib/site";
 import { api, signIn, type Entitlement, type WorkspaceUser } from "@/lib/workspace/api";
-import { loadHotjar, track } from "@/lib/analytics";
+import { loadHotjar } from "@/lib/analytics";
 import { openCheckout, resumePaymentLink } from "@/lib/workspace/checkout";
 
 /**
@@ -70,7 +70,6 @@ export function PricingPage({ locale }: { locale: Locale }) {
     // method update. That has to work before anything else on this page does.
     resumePaymentLink();
     loadHotjar();
-    track("pricing_viewed");
   }, []);
 
   useEffect(() => {
@@ -95,18 +94,9 @@ export function PricingPage({ locale }: { locale: Locale }) {
   }, []);
 
   async function buy(plan: PlanId) {
-    // Fired before the auth branch on purpose. Tracking only inside each arm
-    // gave the funnel two different tops depending on whether someone was
-    // signed in, so "how many pressed a buy button" was not a question the
-    // data could answer.
-    track("plan_selected", { plan });
-
     if (!user) {
       // The purchase has to be attached to an account, so sign-in comes first
-      // and returns here rather than to the workspace. This is the drop-off
-      // the whole measurement exists for: how many get sent to Google and
-      // never come back.
-      track("signin_required", { plan });
+      // and returns here rather than to the workspace.
       signIn(localizedPath("/pricing", locale));
       return;
     }
@@ -114,9 +104,7 @@ export function PricingPage({ locale }: { locale: Locale }) {
     setBusy(plan);
     try {
       await openCheckout(plan, { id: user.id, email: user.email });
-      track("checkout_opened", { plan });
     } catch (e) {
-      track("checkout_failed", { plan });
       setError(e instanceof Error ? e.message : String(e));
     } finally {
       setBusy(null);

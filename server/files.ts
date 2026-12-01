@@ -2,7 +2,6 @@
  * Stored files: R2 for the bytes, D1 for everything you can browse by.
  */
 
-import { trackServer } from "./analytics";
 import { overWorkspaceCap, requireUploadAllowance, workspaceFull } from "./billing";
 import { sha256Hex, uuid } from "./crypto";
 import { requireTeamRole, requireUser } from "./session";
@@ -175,11 +174,6 @@ export async function uploadFile(ctx: Ctx): Promise<Response> {
     throw workspaceFull();
   }
 
-  trackServer(ctx, "file_saved", user.id, {
-    source_format: row.source_format ?? "unknown",
-    size_bytes: row.size_bytes,
-    has_attachments: row.has_attachments === 1,
-  });
 
   return Response.json({ file: row }, { status: 201 });
 }
@@ -190,13 +184,6 @@ export async function downloadFile(ctx: Ctx, id: string): Promise<Response> {
   const object = await ctx.env.FILES.get(row.r2_key);
   if (!object) throw notFound("The stored file is missing");
 
-  trackServer(ctx, "file_opened", row.uploaded_by, {
-    source_format: row.source_format ?? "unknown",
-    // How many times this one has been read. A workspace people return to
-    // looks different from one that was filled once, and the difference is the
-    // thing worth knowing about the product.
-    open_count: row.open_count + 1,
-  });
 
   // Counted, not logged: a running total and a last-seen, so `pnpm metrics` can
   // tell a workspace that is used from one that was filled once and abandoned.

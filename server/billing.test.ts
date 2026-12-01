@@ -308,56 +308,6 @@ describe("paddle webhook", () => {
     expect(revocation(db)).toBeUndefined();
   });
 
-  it("sends purchase_completed keyed on the checkout's session id", async () => {
-    const sent: Array<Record<string, unknown>> = [];
-    const realFetch = globalThis.fetch;
-    globalThis.fetch = ((url: string, init?: RequestInit) => {
-      if (String(url).includes("mixpanel")) {
-        sent.push(JSON.parse(String(init?.body))[0] as Record<string, unknown>);
-      }
-      return Promise.resolve(new Response("{}"));
-    }) as typeof fetch;
-
-    const body = JSON.stringify({
-      event_id: "evt_track2",
-      event_type: "transaction.completed",
-      data: {
-        id: "txn_9",
-        customer_id: "ctm_1",
-        subscription_id: null,
-        custom_data: { user_id: "u1", session_id: "sess-1" },
-        items: [{ price: { id: PRICE.lifetime } }],
-      },
-    });
-    const ctx = webhookCtx(fakeDb([]), body, await sign(body, String(NOW())));
-    (ctx.env as unknown as { MIXPANEL_TOKEN: string }).MIXPANEL_TOKEN = "tok";
-    await paddleWebhook(ctx);
-    globalThis.fetch = realFetch;
-
-    expect(sent).toHaveLength(1);
-    const props = sent[0].properties as Record<string, unknown>;
-    expect(sent[0].event).toBe("purchase_completed");
-    expect(props.distinct_id).toBe("sess-1");
-    expect(props.plan).toBe("lifetime");
-  });
-
-  it("stays silent when the checkout carried no session id", async () => {
-    const sent: string[] = [];
-    const realFetch = globalThis.fetch;
-    globalThis.fetch = ((url: string) => {
-      sent.push(String(url));
-      return Promise.resolve(new Response("{}"));
-    }) as typeof fetch;
-
-    const body = lifetimeEvent("evt_track3"); // custom_data has user_id only
-    const ctx = webhookCtx(fakeDb([]), body, await sign(body, String(NOW())));
-    (ctx.env as unknown as { MIXPANEL_TOKEN: string }).MIXPANEL_TOKEN = "tok";
-    await paddleWebhook(ctx);
-    globalThis.fetch = realFetch;
-
-    expect(sent.filter((u) => u.includes("mixpanel"))).toHaveLength(0);
-  });
-
   it("does not downgrade a lifetime customer on a trailing subscription event", async () => {
     const body = JSON.stringify({
       event_id: "evt_3",

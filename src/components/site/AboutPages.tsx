@@ -100,7 +100,7 @@ function AboutEn() {
         you can verify that in two ways that do not require trusting this page:
       </p>
       <ul>
-        <li>Open your browser&apos;s developer tools, switch to the Network tab, and open a file. One small event goes out recording the file&apos;s format and whether it parsed; no request carries the file.</li>
+        <li>Open your browser&apos;s developer tools, switch to the Network tab, and open a file. Nothing new is sent.</li>
         <li>Disconnect from the internet after the page has loaded, then open a file. It still works.</li>
       </ul>
       <p>
@@ -192,7 +192,7 @@ function AboutZh() {
         兩種方式驗證 —— 都不需要相信這一頁寫了什麼:
       </p>
       <ul>
-        <li>打開瀏覽器開發者工具的「網路」分頁,再開啟檔案。會有一筆很小的事件送出,記錄檔案格式與是否解析成功;沒有任何請求帶著檔案本身。</li>
+        <li>打開瀏覽器開發者工具的「網路」分頁,再開啟檔案。不會有任何新的請求送出。</li>
         <li>頁面載入後直接斷網,再開啟檔案。照樣能用。</li>
       </ul>
       <p>

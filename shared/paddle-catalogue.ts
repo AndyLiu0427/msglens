@@ -58,16 +58,3 @@ export function planForPriceId(priceId: string): PaddlePlanId | null {
   }
   return null;
 }
-
-/**
- * The Mixpanel project token.
- *
- * Here rather than in either program because both need it: the pricing page
- * sends the clicks, the webhook sends the purchase that closes the funnel, and
- * two copies of one string is how the two halves stop agreeing.
- *
- * Publishable — Mixpanel calls this the token "intended for untrusted clients"
- * and /track accepts it from a browser. The API secret is not here and is not
- * needed; /import is the endpoint that wants one and nothing here uses it.
- */
-export const MIXPANEL_TOKEN = "e2bcbe23925908d4e8d2365632b27720";

@@ -120,11 +120,10 @@ export const enCompare = {
 
       <h3>MsgLens</h3>
       <p>
-        <strong>Checked 2 December 2026.</strong> No request carried the file. After the
-        file opened, the page sent one 376-byte usage event to Mixpanel. It holds the
-        format (<code>msg</code>), whether it parsed, and a random visit id. It does not
-        hold the file name, size or any content. The page also loads Google AdSense. We
-        list this because you will see both in your own network log.
+        <strong>Checked 2 December 2026.</strong> Opening the file made no network request.
+        Until that day the viewer also sent a small usage event (the format and whether it
+        parsed, no name or content); we found it during this test and removed it. The page
+        loads Google AdSense when it opens, which you will see in your own network log.
       </p>
 
       <h3>msgReader (rasalas.github.io/msg-reader)</h3>
@@ -267,7 +266,8 @@ export const enCompare = {
           Encryptomatic: the free web viewer is gone (301 to paid software). CoolUtils:
           moved to its MSG Viewer page; deletion wording changed from &ldquo;within 24
           hours&rdquo; to &ldquo;shortly afterward&rdquo;. msg-viewer.pages.dev: noted that
-          it shows plain text only. MsgLens: listed its usage event.
+          it shows plain text only. MsgLens: removed its usage event, so opening a file now
+          sends nothing.
         </li>
         <li>
           <strong>30 September 2026:</strong> first version, four tools, checked by reading

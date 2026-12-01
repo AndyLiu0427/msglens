@@ -41,13 +41,6 @@ export interface Env {
   /** Server API key, used only to mint customer-portal links. A secret. */
   PADDLE_API_KEY?: string;
 
-  /**
-   * Mixpanel project token, so the webhook can close the funnel the pricing
-   * page opens. Same token as the browser uses — /track takes the untrusted
-   * client token — but read from the environment here because server code has
-   * no build step to inline it into.
-   */
-  MIXPANEL_TOKEN?: string;
 }
 
 export type Role = "owner" | "member" | "viewer";

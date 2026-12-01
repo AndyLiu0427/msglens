@@ -9,7 +9,7 @@
  */
 
 import type { EntitlementRow, EntitlementStatus, Plan } from "./billing";
-import { MIXPANEL_TOKEN, planForPriceId } from "../shared/paddle-catalogue";
+import { planForPriceId } from "../shared/paddle-catalogue";
 import { requireUser } from "./session";
 import { badRequest, misconfigured, notFound, type Ctx } from "./types";
 
@@ -136,54 +136,6 @@ function firstPriceId(data: Record<string, unknown>): string | null {
   return null;
 }
 
-/**
- * Tell Mixpanel a purchase completed.
- *
- * Keyed on the session id the checkout carried in custom_data, so this lands
- * on the same profile as the click that started it. Without that the funnel
- * stops at "checkout opened" and abandonment inside Paddle's window — the last
- * and most expensive step — is invisible.
- *
- * Never awaited and never able to fail the webhook. Paddle retries a non-2xx,
- * and retrying a payment because an analytics host was slow would be an
- * absurd way to lose an entitlement.
- */
-function trackPurchase(
-  ctx: Ctx,
-  data: Record<string, unknown>,
-  plan: string,
-  /**
-   * A number, never Paddle's decimal string. A quoted numeric is stored as a
-   * string in Mixpanel and cannot be summed or averaged afterwards, and the
-   * type cannot be changed retroactively for events already ingested.
-   */
-  amount: number | null,
-): void {
-  const token = ctx.env.MIXPANEL_TOKEN ?? MIXPANEL_TOKEN;
-  const custom = data.custom_data as { session_id?: unknown } | null | undefined;
-  const distinctId = typeof custom?.session_id === "string" ? custom.session_id : null;
-  if (!token || !distinctId) return;
-
-  void fetch("https://api.mixpanel.com/track", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify([
-      {
-        event: "purchase_completed",
-        properties: {
-          plan,
-          amount,
-          platform: "web",
-          token,
-          distinct_id: distinctId,
-          $insert_id: typeof data.id === "string" ? data.id : crypto.randomUUID(),
-          time: Date.now(),
-        },
-      },
-    ]),
-  }).catch(() => {});
-}
-
 interface Upsert {
   userId: string;
   plan: Plan;
@@ -292,8 +244,6 @@ async function handleSubscription(ctx: Ctx, data: Record<string, unknown>): Prom
       ? (toUnix(data.canceled_at as string | undefined) ?? Math.floor(Date.now() / 1000))
       : null;
 
-  if (status === "active" && !scheduled) trackPurchase(ctx, data, plan, null);
-
   await upsertEntitlement(ctx, {
     userId,
     plan,
@@ -322,11 +272,6 @@ async function handleTransaction(ctx: Ctx, data: Record<string, unknown>): Promi
     console.error("paddle: no user for transaction", data.id);
     return;
   }
-
-  // Paddle reports totals in minor units as a decimal string.
-  const raw = (data.details as { totals?: { total?: unknown } } | undefined)?.totals?.total;
-  const minor = typeof raw === "string" ? Number(raw) : NaN;
-  trackPurchase(ctx, data, "lifetime", Number.isFinite(minor) ? minor / 100 : null);
 
   await upsertEntitlement(ctx, {
     userId,
