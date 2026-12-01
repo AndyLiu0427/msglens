@@ -115,8 +115,9 @@ function PrivacyEn() {
       <p>
         The viewer sends one thing, and it is worth being exact about what: when a file is
         opened, a single event goes to <strong>Mixpanel</strong>. It records the format (
-        <code>msg</code>, <code>eml</code> or <code>tnef</code>) and whether it parsed, with an
-        identifier that is generated fresh for the visit and discarded when the tab closes.
+        <code>msg</code>, <code>eml</code> or <code>tnef</code>) and whether it parsed, with a
+        random identifier made for that one event and never stored, so two events cannot be
+        linked to each other or to anything else.
         Not the file name, not its size, none of its contents. It exists so we know which
         formats fail, and it is the only request the viewer makes.
       </p>
@@ -351,7 +352,7 @@ function PrivacyZh() {
             <p>
         檢視器會送出一件事,值得把它講精確:開啟檔案時,會有一筆事件送到{" "}
         <strong>Mixpanel</strong>,記錄它的格式(<code>msg</code>、<code>eml</code> 或{" "}
-        <code>tnef</code>)以及有沒有解析成功,另外附上一個每次造訪重新產生、關閉分頁就丟棄的識別碼。
+        <code>tnef</code>)以及有沒有解析成功,另外附上一個只為這筆事件產生、不會被保存的隨機識別碼,因此兩筆事件之間、或事件與其他資料之間都無法串連。
         不含檔名、不含大小、不含任何內容。它存在的目的是讓我們知道哪些格式會失敗,
         而且那是檢視器唯一發出的請求。
       </p>

@@ -61,7 +61,12 @@ export function sessionId(): string {
  * leaves. Server to server it works either way, which is exactly how this
  * shipped looking verified: curl succeeded, the browser silently did not.
  */
-export function track(event: string, props: Record<string, unknown> = {}): void {
+export function track(
+  event: string,
+  props: Record<string, unknown> = {},
+  /** Override the per-visit id. The viewer passes a fresh one per event, so its events never join a checkout. */
+  distinctId: string = sessionId(),
+): void {
   if (!ANALYTICS.mixpanelToken || typeof window === "undefined") return;
   const payload = JSON.stringify([
     {
@@ -70,7 +75,7 @@ export function track(event: string, props: Record<string, unknown> = {}): void 
         ...props,
         platform: "web",
         token: ANALYTICS.mixpanelToken,
-        distinct_id: sessionId(),
+        distinct_id: distinctId,
         // Mixpanel dedupes on (event, time, distinct_id, $insert_id), which
         // matters because keepalive requests can be retried by the browser.
         $insert_id: crypto.randomUUID(),

@@ -136,12 +136,19 @@ export function useMessages(t: Dictionary) {
            * not any more. What survives is that the file itself still never
            * leaves the tab, and that remains checkable the same way.
            */
-          track("viewer_file_opened", { source_format: email.sourceFormat ?? "unknown", ok: true });
+          // A fresh id per event, not the visit id: checkout sends the visit id to Paddle
+          // next to the user id, and a viewer event must never be joinable to a buyer.
+          track(
+            "viewer_file_opened",
+            { source_format: email.sourceFormat ?? "unknown", ok: true },
+            crypto.randomUUID(),
+          );
         } catch (err) {
-          track("viewer_file_opened", {
-            source_format: file.name.split(".").pop()?.toLowerCase() ?? "unknown",
-            ok: false,
-          });
+          track(
+            "viewer_file_opened",
+            { source_format: file.name.split(".").pop()?.toLowerCase() ?? "unknown", ok: false },
+            crypto.randomUUID(),
+          );
           // Surface the underlying cause. The user-facing message is
           // deliberately vague, but without this a parse failure is
           // undiagnosable from a bug report — only the file name comes back,
