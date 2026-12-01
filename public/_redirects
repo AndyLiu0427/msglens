@@ -30,3 +30,18 @@
 /pricing/*      /           302
 /zh/pricing     /zh/        302
 /zh/pricing/*   /zh/        302
+
+# Footer list keys were href + label ("/blog" + "Blog"). The keys sit in the
+# inline RSC payload, Googlebot read them as URLs, and GSC listed ten 404s.
+# The keys are fixed (Footer.tsx); these send the URLs it already found to
+# the page each one was named after.
+/blogBlog                /blog/            301
+/termsTerms              /terms/           301
+/faqFAQ                  /faq/             301
+/privacyPrivacy          /privacy/         301
+/pricingPricing          /                 301
+/Viewer                  /                 301
+/zh檢視器                 /zh/              301
+/zh/contact聯絡我們        /zh/contact/      301
+/zh/pricing定價           /zh/              301
+/zh/blog部落格            /zh/blog/         301

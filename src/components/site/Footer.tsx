@@ -104,7 +104,7 @@ export function Footer({ locale }: { locale: Locale }) {
                   // The workspace gets a full page load: see PRIVATE_PATHS in Page.tsx.
                   const A = link.href === p("/workspace") ? "a" : Link;
                   return (
-                    <li key={link.href + link.label}>
+                    <li key={link.href}>
                       <A
                         href={link.href}
                         className="text-[13.5px] text-ink-muted transition-colors hover:text-ink"
