@@ -2,7 +2,9 @@ import type { ReactNode } from "react";
 import { BLOG_LOCALES, type BlogLocale } from "@/lib/site";
 import { blogEn } from "./blog-en";
 import { blogEn2 } from "./blog-en2";
+import { blogEn3 } from "./blog-en3";
 import { blogZh } from "./blog-zh";
+import { blogZh2 } from "./blog-zh2";
 
 export interface BlogPost {
   slug: string;
@@ -13,7 +15,10 @@ export interface BlogPost {
   body: ReactNode;
 }
 
-const POSTS: Record<BlogLocale, readonly BlogPost[]> = { en: [...blogEn, ...blogEn2], zh: blogZh };
+const POSTS: Record<BlogLocale, readonly BlogPost[]> = {
+  en: [...blogEn, ...blogEn2, ...blogEn3],
+  zh: [...blogZh, ...blogZh2],
+};
 
 // ponytail: drafts go live on a daily rebuild; a static export has no clock of its own.
 const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Taipei" });
