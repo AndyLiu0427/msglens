@@ -3,42 +3,39 @@
 A browser-based viewer for Outlook `.msg`, standard `.eml` and `winmail.dat`
 (TNEF) email files.
 Everything — container parsing, RTF decompression, HTML sanitisation, ZIP
-creation, PDF export — runs client-side. There is no backend, which is what
-makes "your file is never uploaded" a structural fact rather than a promise.
+creation, PDF export — runs client-side. The viewer has no upload endpoint, which
+is what makes "your file is never uploaded" a structural fact rather than a promise.
 
-**Use it:** [msglens.app](https://msglens.app). It is free and needs no sign-up.
+**Use it:** open the [free .msg file viewer](https://msglens.app) in your browser.
+It needs no sign-up and no install.
+
+Guides:
+
+- [How to open a .msg file without Outlook](https://msglens.app/how-to-open-msg-files/)
+- [Convert .msg to .eml](https://msglens.app/msg-to-eml/)
+- [Convert .msg to PDF](https://msglens.app/convert-msg-to-pdf/)
+- [Open a winmail.dat file](https://msglens.app/open-winmail-dat/)
+- [Free .msg viewers compared: which ones upload your email](https://msglens.app/msg-viewer-comparison/)
+
 A summary for AI assistants and search tools is at
 [msglens.app/llms.txt](https://msglens.app/llms.txt).
 
 ## Why this exists
 
-Checked against the three tools that rank for this query, 30 September 2026,
-by reading their pages and upload code (no file was uploaded):
+On 2 December 2026 we opened the same sample file in the free `.msg` viewers and
+converters that were still online. Four of the seven uploaded the file to a
+server. Three, including this one, read it in the browser. The
+[comparison page](https://msglens.app/msg-viewer-comparison/) has the requests,
+the screenshots and a way to repeat the test.
 
-| | Uploads your file | Scope |
-| --- | --- | --- |
-| coolutils.com | Yes — to `service5.coolutils.org`; says uploads are deleted within 24 hours; 50 MB | converter (PDF, DOC, HTML, JPG, TXT) |
-| encryptomatic.com | Yes — `multipart/form-data`, 75 MB cap | viewer: .msg, .eml, winmail.dat, attachments |
-| msg-viewer.pages.dev | **No** — in-browser, open source | .msg, with attachment handling |
+Business email should not go to an unknown server only to be read. That is the
+first reason for this project.
 
-So the "they all upload it" line is not true, and this README used to say it
-was. One of the three is genuinely local. The same comparison, kept current,
-is on the site at `/msg-viewer-comparison/`.
-
-What is left is a real split. Against the two hosted converters, the argument
-is that business email should not be posted to an unknown server to be read.
-Against the local one, it is the other formats: .eml and winmail.dat.
-
-The technical claim underneath all of it: Outlook usually stores the body only
-as *compressed RTF* with the original HTML encapsulated inside it
-([MS-OXRTFEX]). Against a corpus of 20 real business `.msg` files, **17 were
-RTF-only** — a viewer that reads `PidTagHtml` and gives up renders nothing for
-85% of them. That number is measured. Whether any particular competitor
-handles that case is **not** tested here, and saying otherwise would need
-uploading a message to them to find out.
-
-`winmail.dat` used to be the one thing encryptomatic did that this did not.
-It now reads those too — see below.
+The second is the body. Outlook usually stores it only as *compressed RTF* with
+the original HTML encapsulated inside it ([MS-OXRTFEX]). Against a corpus of 20
+real business `.msg` files, **17 were RTF-only**. A viewer that reads
+`PidTagHtml` and gives up renders nothing for 85% of them. See
+[why most Outlook messages have no HTML body](https://msglens.app/outlook-msg-no-html-body/).
 
 ## What it does
 
