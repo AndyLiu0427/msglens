@@ -4,6 +4,7 @@ import { Breadcrumb, Page, Prose } from "./Page";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { IconChevronRight } from "@/components/ui/icons";
 import { Viewer } from "@/components/viewer/Viewer";
+import { blogPost } from "@/content/blog";
 import contentDates from "@/lib/content-dates.json";
 import { format, getDictionary } from "@/lib/i18n";
 import { articleSchema, breadcrumbSchema, faqSchema, howToSchema } from "@/lib/metadata";
@@ -77,6 +78,21 @@ const RELATED: Record<string, ReadonlyArray<[string, NavKey]>> = {
   ],
 };
 
+/** Blog posts that go deeper on each guide. English only; a post not published yet is skipped. */
+const RELATED_POSTS: Record<string, readonly string[]> = {
+  "/how-to-open-msg-files": ["where-are-msg-files-stored", "open-msg-on-chromebook"],
+  "/msg-file-wont-open": ["msg-file-in-gmail", "read-msg-when-it-blocks-online-tools"],
+  "/what-is-a-msg-file": ["where-are-msg-files-stored", "email-attached-inside-an-email"],
+  "/msg-vs-eml": ["saving-an-email-as-evidence", "send-msg-to-someone-without-outlook"],
+  "/open-eml-file": ["check-who-really-sent-an-email", "email-attached-inside-an-email"],
+  "/open-winmail-dat": ["what-is-att00001-htm", "msg-file-in-gmail", "before-you-upload-work-email"],
+  "/outlook-msg-no-html-body": ["read-msg-files-command-line", "move-msg-files-to-apple-mail-or-thunderbird"],
+  "/convert-msg-to-pdf": ["saving-an-email-as-evidence", "send-msg-to-someone-without-outlook"],
+  "/msg-to-eml": ["move-msg-files-to-apple-mail-or-thunderbird", "read-msg-files-command-line"],
+  "/extract-msg-attachments": ["email-attached-inside-an-email", "before-you-upload-work-email"],
+  "/msg-viewer-comparison": ["before-you-upload-work-email", "read-msg-when-it-blocks-online-tools"],
+};
+
 interface ArticlePageProps {
   locale: Locale;
   path: string;
@@ -108,6 +124,8 @@ export function ArticlePage({
 }: ArticlePageProps) {
   const t = getDictionary(locale);
   const related = RELATED[path];
+  const relatedPosts =
+    locale === "en" ? (RELATED_POSTS[path] ?? []).flatMap((slug) => blogPost("en", slug) ?? []) : [];
   const modified =
     published ?? (contentDates as Record<string, string | undefined>)[localizedPath(path, locale)];
   // A blog post exists in one language only, so the switcher points at the other blogs.
@@ -185,6 +203,11 @@ export function ArticlePage({
                 {related.map(([href, key]) => (
                   <li key={href}>
                     <Link href={localizedPath(href, locale)}>{t.nav[key]}</Link>
+                  </li>
+                ))}
+                {relatedPosts.map((post) => (
+                  <li key={post.slug}>
+                    <Link href={localizedPath(`/blog/${post.slug}`, locale)}>{post.title}</Link>
                   </li>
                 ))}
               </ul>

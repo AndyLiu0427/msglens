@@ -33,6 +33,24 @@ export const enGuides2 = {
         text: "Double-click the downloaded file. Apple Mail, Thunderbird and Windows Mail open it directly; you can then drag it into a mailbox to keep it.",
       },
     ],
+    faq: [
+      {
+        q: "Can I just rename .msg to .eml?",
+        a: "No. The two formats store a message in different ways, and a new name does not change what is inside. Most mail apps will show an error or unreadable text. The file has to be converted.",
+      },
+      {
+        q: "Do I need to install anything to convert .msg to .eml?",
+        a: "No. The conversion runs in your browser on Windows, Mac, Linux or a phone. If you want to convert files from a script, the free command-line tool does the same job: npx msglens-cli convert *.msg --to eml -o eml.",
+      },
+      {
+        q: "Will the DKIM signature still be valid after conversion?",
+        a: "Do not expect it to be. The .eml is a new message built from the data in the .msg, so it is not byte for byte what the sender signed. Keep the original .msg if you may need to prove where the email came from.",
+      },
+      {
+        q: "Can I delete the .msg after I convert it?",
+        a: "If you only want to read the message, yes, after you check the .eml and its attachments. Keep the .msg if it is evidence, or if it is an appointment, contact or task, because .eml cannot store those.",
+      },
+    ],
     body: (
       <>
         <h2>Why convert at all</h2>

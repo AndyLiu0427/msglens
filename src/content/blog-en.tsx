@@ -61,6 +61,10 @@ export const blogEn: readonly BlogPost[] = [
           check. For a work email, that promise is also not yours to accept. Your employer, and
           often your client, decides where their data may go.
         </p>
+        <p>
+          If you only need to read the message, you can{" "}
+          {L("/how-to-open-msg-files", "open a .msg file without Outlook")} and without an upload.
+        </p>
 
         <h2>Questions to ask before you upload</h2>
         <ol>
@@ -168,7 +172,8 @@ export const blogEn: readonly BlogPost[] = [
         </p>
         <p>
           The file is parsed in your browser. It is not uploaded, so this is also safe for a work
-          email.
+          email. There are other ways to{" "}
+          {L("/how-to-open-msg-files", "open a .msg file without Outlook")} if you prefer a mail app.
         </p>
 
         <h2>Read it on a phone</h2>
@@ -321,7 +326,9 @@ export const blogEn: readonly BlogPost[] = [
           In the viewer, remote images stay blocked until you load them, so a tracking pixel does
           not tell the sender that you looked. Point at a link to see where it really goes before
           you click. Treat attachments with macros, password-protected ZIP files, and HTML files as
-          dangerous until someone confirms them.
+          dangerous until someone confirms them. If you must check a file, you can{" "}
+          {L("/extract-msg-attachments", "extract the attachments from the .msg")} without running
+          them, and scan them first.
         </p>
 
         <h2>When to stop and ask</h2>
@@ -380,10 +387,12 @@ export const blogEn: readonly BlogPost[] = [
             the new Outlook, choose Download as EML or Save as EML.
           </li>
           <li>
-            <strong>A PDF for reading.</strong> Make it from the original, so the two match.
+            <strong>A PDF for reading.</strong> Make it from the original, so the two match. You
+            can {L("/convert-msg-to-pdf", "convert a .msg file to PDF")} in your browser.
           </li>
           <li>
-            <strong>The attachments as separate files</strong>, if they matter on their own.
+            <strong>The attachments as separate files</strong>, if they matter on their own. Here is
+            how to {L("/extract-msg-attachments", "save all attachments from a .msg")} at once.
           </li>
           <li>
             <strong>A short note</strong>: when and how you saved each file, and from which mailbox.
@@ -498,7 +507,8 @@ export const blogEn: readonly BlogPost[] = [
         <h2>Option 2: convert it once, then open it anywhere</h2>
         <p>
           If you keep the message, convert it so you do not need a viewer next time. In the viewer,
-          choose Export:
+          choose Export. You can {L("/msg-to-eml", "convert the .msg to .eml")} or{" "}
+          {L("/convert-msg-to-pdf", "save it as a PDF")}:
         </p>
         <ul>
           <li>
@@ -711,7 +721,9 @@ export const blogEn: readonly BlogPost[] = [
         </ol>
         <p>
           You do not need to download each inner message first. The whole chain is read from the
-          one file you opened, inside your browser, without an upload.
+          one file you opened, inside your browser, without an upload. If you only want the files,
+          you can {L("/extract-msg-attachments", "extract the attachments from the .msg")} in one
+          step.
         </p>
 
         <h2>Why the attached copy is worth keeping</h2>

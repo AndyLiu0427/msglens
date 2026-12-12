@@ -20,6 +20,7 @@ export default function Page() {
       path={PATH}
       title={doc.title}
       description={doc.description}
+      faq={doc.faq}
       steps={doc.steps}
     >
       {doc.body}

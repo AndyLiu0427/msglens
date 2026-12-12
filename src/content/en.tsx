@@ -41,6 +41,24 @@ export const enContent = {
         text: "Open the file in the viewer and choose Export → Save as .eml. The resulting file opens natively in Apple Mail, Thunderbird, Windows Mail and most other mail clients.",
       },
     ],
+    faq: [
+      {
+        q: "Can I open a .msg file without Outlook?",
+        a: "Yes. Drop the file on a viewer that runs in your browser, such as MsgLens, on Windows, Mac, Linux, iPhone or Android. You can also convert it to .eml and open that in Apple Mail or Thunderbird.",
+      },
+      {
+        q: "What program opens a .msg file?",
+        a: "Microsoft Outlook on the desktop. Apple Mail, Thunderbird, Gmail, Word and Notepad do not read the format. If you do not have Outlook, use a browser viewer or convert the file to .eml or PDF.",
+      },
+      {
+        q: "How do I open a .msg file on my phone?",
+        a: "Save the attachment to the phone first. Then open msglens.app in Safari or Chrome, tap Choose files and pick the .msg. You do not need an app, and the file stays on the phone.",
+      },
+      {
+        q: "Can Gmail open a .msg file?",
+        a: "No. Gmail shows no preview for .msg and only offers a download. Download the file and open it in a viewer. If you need it back in Gmail, save it as .eml first, because Gmail can display an attached .eml.",
+      },
+    ],
     body: (
       <>
         <h2>Why .msg files will not open</h2>
@@ -155,6 +173,24 @@ export const enContent = {
     title: "What is a .msg file, and how do you open one?",
     description:
       "How Outlook's .msg format works: the OLE2 container, MAPI property streams, where the body is stored, and why other applications cannot read it.",
+    faq: [
+      {
+        q: "Is .msg the same as .eml?",
+        a: "No. Both hold one email, but .msg is Outlook's own binary format and .eml is the plain-text standard that most mail apps read. A .msg can also hold an appointment, contact or task, which an .eml cannot.",
+      },
+      {
+        q: "What is the difference between a .msg and a .pst file?",
+        a: "A .msg holds one item. A .pst is an Outlook data file that can hold a whole mailbox, with folders, calendar and contacts. A .msg viewer cannot open a .pst.",
+      },
+      {
+        q: "Who makes .msg files, and why did I get one?",
+        a: "Outlook makes one when somebody saves a message to a folder or drags it to the desktop. You usually receive one because the sender attached that saved file instead of forwarding the email.",
+      },
+      {
+        q: "Can a .msg file contain a virus?",
+        a: "The message itself is data, not a program, but its attachments can carry malware and its links can lead to a false site. Treat a .msg like an email from the same sender, and do not open attachments you did not expect.",
+      },
+    ],
     body: (
       <>
         <p>
@@ -643,6 +679,24 @@ export const enContent = {
       {
         name: "Select Save as PDF",
         text: "Set the destination to \"Save as PDF\" (Chrome, Edge) or use the PDF menu (Safari, Firefox), then save.",
+      },
+    ],
+    faq: [
+      {
+        q: "Can I convert .msg to PDF for free?",
+        a: "Yes. Open the file in the MsgLens viewer, choose Print / PDF and save as PDF. It costs nothing, needs no account and adds no watermark. The PDF is made by your own browser, so the file is not uploaded.",
+      },
+      {
+        q: "Are the attachments included in the PDF?",
+        a: "No. The PDF lists the name and size of each attachment, but not its contents. Use Download all in the viewer to save the attachments as a ZIP, and keep the ZIP next to the PDF.",
+      },
+      {
+        q: "Can I combine several .msg files into one PDF?",
+        a: "Yes. Drop up to 200 files or a folder on the viewer and choose Save all as PDF. Each message starts on a new page of the same PDF.",
+      },
+      {
+        q: "Why are pictures missing from my PDF?",
+        a: "They are probably remote images, which the viewer blocks until you allow them. Choose Load images in the message first, then Print / PDF. Pictures stored inside the .msg appear without this step.",
       },
     ],
     body: (

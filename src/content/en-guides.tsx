@@ -256,6 +256,24 @@ export const enGuides = {
       "A symptom-by-symptom guide to .msg files that will not open, show a blank body, or look corrupted — and what actually fixes each one.",
     intro:
       "\"This file cannot be opened\", a blank message body, boxes where the images should be, or a wall of binary garbage. These are four different problems with four different causes, and most of them are not a damaged file.",
+    faq: [
+      {
+        q: "Why won't my .msg file open?",
+        a: "In most cases the device has no program that reads the format, and the file itself is fine. Macs, phones and Windows PCs without Outlook all have this problem. Try a browser viewer first. If that fails too, the file is probably incomplete.",
+      },
+      {
+        q: "How can I tell if a .msg file is corrupted?",
+        a: "Look at its size. A file of 0 bytes, or a few hundred bytes, did not transfer completely. If the size looks normal, try a second .msg reader. If both readers fail, the file is probably damaged.",
+      },
+      {
+        q: "Can I repair a damaged .msg file?",
+        a: "Usually not. If part of the file was lost in transfer, no tool can bring it back. The original email is often still in the sender's mailbox, so ask them to save it again and send it inside a ZIP file.",
+      },
+      {
+        q: "Why does Outlook say the .msg file may already be open?",
+        a: "Another program may have the file open, or Outlook may not have permission to read it where it is. Close other windows that use it, copy the file to your desktop and open the copy. If it came in a ZIP, extract it first.",
+      },
+    ],
     body: (
       <>
         <h2>Symptom: nothing happens, or &quot;no application can open this file&quot;</h2>
@@ -391,6 +409,24 @@ export const enGuides = {
       {
         name: "Take the attachments back out",
         text: "The original files appear with their real names restored. Download them individually, or take the whole set as a ZIP.",
+      },
+    ],
+    faq: [
+      {
+        q: "Is winmail.dat a virus?",
+        a: "No. It is a package that Outlook makes when it sends a message in Rich Text format. The files inside it are normal attachments, so use the same care as with any attachment from that sender.",
+      },
+      {
+        q: "Can I open winmail.dat on an iPhone or Android phone?",
+        a: "Yes. Save the attachment to the phone, open msglens.app in the browser, tap Choose files and pick it. The message and the original attachments appear, and you can save each one.",
+      },
+      {
+        q: "Can I rename winmail.dat to .pdf or .docx?",
+        a: "No. Even if there is only one PDF inside, it is wrapped together with the message. A new name does not unwrap it. Open the file in a viewer that reads TNEF and save the PDF from there.",
+      },
+      {
+        q: "Why do only some people get winmail.dat from me?",
+        a: "Outlook can read the format, so colleagues on Outlook never see the file. People on Gmail, Apple Mail or a phone do. Outlook can also keep a Rich Text setting for one contact, so it may happen with one person only.",
       },
     ],
     body: (

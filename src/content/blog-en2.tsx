@@ -122,7 +122,8 @@ attachments/q3-supplier-rates.csv`}</code>
         </p>
         <p>
           An email attached inside an email is saved as its own <code>.msg</code>. Run the same
-          command on that file to go one level deeper.
+          command on that file to go one level deeper. For one message, it is quicker to{" "}
+          {L("/extract-msg-attachments", "extract the attachments in your browser")}.
         </p>
 
         <h2>Convert to .eml or text</h2>
@@ -130,6 +131,10 @@ attachments/q3-supplier-rates.csv`}</code>
           <code>{`msglens convert ./mail/*.msg --to eml -o ./eml
 msglens convert ./mail/*.msg --to txt -o ./txt`}</code>
         </pre>
+        <p>
+          The result is the same as when you{" "}
+          {L("/msg-to-eml", "convert a .msg to .eml")} in the browser viewer.
+        </p>
         <p>
           A file that fails is reported, and the rest still convert. The exit code is 1 if any
           file failed, so a script can tell. A missing file looks like this:
@@ -302,6 +307,10 @@ $ echo $?
         <pre>
           <code>find ~ -iname &quot;*.msg&quot; 2&gt;/dev/null</code>
         </pre>
+        <p>
+          If you find the file but nothing happens when you double-click it, see{" "}
+          {L("/msg-file-wont-open", "why a .msg file won't open")}.
+        </p>
 
         <h2>The attachment you edited and lost</h2>
         <p>
@@ -427,7 +436,8 @@ $ echo $?
 
         <h2>3. A viewer that reads the file inside your browser</h2>
         <p>
-          Some viewers do all the work in the browser tab, with no upload. Whether your company
+          Some viewers do all the work in the browser tab, with no upload. That is one way to{" "}
+          {L("/how-to-open-msg-files", "open a .msg file without Outlook")}. Whether your company
           allows one is IT&apos;s decision, not yours. But they can check it quickly, because a
           local viewer can be tested:
         </p>

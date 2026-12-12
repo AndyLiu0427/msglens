@@ -116,7 +116,8 @@ export const blogEn3: readonly BlogPost[] = [
         <p>
           <code>.msg</code> is Outlook&apos;s file format for any single item, not only for mail.
           Meeting requests, calendar appointments, contacts and tasks all save as{" "}
-          <code>.msg</code>, and the file name gives no hint which one you have.
+          <code>.msg</code>, and the file name gives no hint which one you have.{" "}
+          {L("/what-is-a-msg-file", "What a .msg file is")} explains the format.
         </p>
         <p>
           The start time, the end time and the location of a meeting are stored in fields that an
@@ -275,7 +276,8 @@ export const blogEn3: readonly BlogPost[] = [
         </p>
         <p>
           Your choice applies to that one message only. The next file you open starts blocked
-          again. When you save all open messages as one PDF, remote images stay blocked too.
+          again. When you {L("/convert-msg-to-pdf", "save your .msg files as one PDF")}, remote images
+          stay blocked too.
         </p>
 
         <h2>When to load the images</h2>
@@ -347,7 +349,8 @@ export const blogEn3: readonly BlogPost[] = [
         <p>
           A message saved from your own Sent Items usually has no raw headers. It never travelled
           through the internet to reach your mailbox, so no server added any. Outlook&apos;s
-          stored times are still in the file.
+          stored times are still in the file. The sent time is kept when you{" "}
+          {L("/msg-to-eml", "convert the .msg to .eml")}.
         </p>
 
         <h2>When the times really do not agree</h2>
@@ -521,7 +524,8 @@ export const blogEn3: readonly BlogPost[] = [
         <ul>
           <li>
             <strong>PDF</strong> is easy to read on any device and easy to send to a lawyer or an
-            authority. It loses the technical details of the message.
+            authority. It loses the technical details of the message. You can{" "}
+            {L("/convert-msg-to-pdf", "convert a .msg to PDF")} without Outlook.
           </li>
           <li>
             <strong>.msg or .eml</strong> keeps the original message with its headers and
