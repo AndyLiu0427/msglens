@@ -1,5 +1,7 @@
 # msglens-cli
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-andyliu0427-msglens-05141211/badge.svg)](https://www.tensorblock.co/mcp/servers/github-andyliu0427-msglens-05141211)
+
 Read Outlook `.msg`, `.eml` and `winmail.dat` files from the command line,
 from Node, or from an AI assistant over MCP. Headers, the message body and
 attachments, with no Outlook and nothing uploaded.
