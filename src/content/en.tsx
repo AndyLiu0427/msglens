@@ -170,7 +170,7 @@ export const enContent = {
   },
 
   whatIs: {
-    title: "What is a .msg file, and how do you open one?",
+    title: "What is a .msg file? The Outlook MSG format explained",
     description:
       "How Outlook's .msg format works: the OLE2 container, MAPI property streams, where the body is stored, and why other applications cannot read it.",
     faq: [
@@ -392,19 +392,27 @@ export const enContent = {
   msgVsEml: {
     title: "EML vs MSG: differences, which to save, and how to convert",
     description:
-      "EML vs MSG in one table, and which to pick when Outlook offers Save as EML or Save as MSG. .msg keeps Outlook-only data; .eml opens in any mail app.",
+      "Save as EML or MSG? Pick EML to share, archive or open outside Outlook. Pick MSG for an exact Outlook copy. The full EML vs MSG comparison, and free conversion.",
     faq: [
       {
-        q: "Should I save Outlook emails as .eml or .msg?",
-        a: "Save as .eml if the message has to open outside Outlook: on a Mac, a phone, Gmail, Thunderbird or an archive system. Keep .msg if it is evidence or an appointment, contact or task, because .msg keeps Outlook-only data that .eml drops. If unsure, keep the .msg: you can convert it to .eml later, but not the other way round without loss.",
+        q: "EML vs MSG: which is better?",
+        a: "EML is better for sharing and archiving, and MSG is better for an exact Outlook copy. Save as .eml if the message has to open outside Outlook: on a Mac, a phone, Gmail, Thunderbird or an archive system. Keep .msg if it is evidence or an appointment, contact or task, because .msg keeps Outlook-only data that .eml drops. If unsure, keep the .msg: you can convert it to .eml later, but not the other way round without loss.",
       },
       {
-        q: "What is Save as EML or Save as MSG in Outlook?",
-        a: "It is the Save as menu in the new Outlook for Windows: right-click a message and choose Save as. Save as EML writes a standard .eml file that any mail app opens. Save as MSG writes an Outlook .msg file that keeps Outlook-only data such as flags, categories and Exchange senders. Choose EML to share or archive. Choose MSG to reopen the message in Outlook or to keep it as evidence.",
+        q: "EML vs MSG vs OFT: what is the difference?",
+        a: "EML and MSG are saved emails, and OFT is an Outlook template for writing new ones. .eml is the standard email file that any mail app opens. .msg is Outlook's own file for one saved message. .oft uses the same internal format as .msg, but Outlook opens it as a new draft to fill in and send. Use .eml or .msg to keep an email you received, and .oft only to reuse a layout.",
       },
       {
-        q: "Should I download an Outlook email as EML or MSG?",
-        a: "In Outlook on the web, choose Download as EML if the file will be opened outside Outlook, shared, or archived. Choose Download as MSG only if you want an exact Outlook copy, for example as evidence. The EML file is usually several times smaller.",
+        q: "What is Save as EML or MSG in Outlook?",
+        a: "It is the choice of file type when you save a message from the new Outlook for Windows: right-click the message and choose Save as. Save as EML writes a standard .eml file that any mail app opens. Save as MSG writes an Outlook .msg file that keeps Outlook-only data such as flags, categories and Exchange senders. Choose EML to share or archive. Choose MSG to reopen the message in Outlook or to keep it as evidence.",
+      },
+      {
+        q: "What does Download as EML or MSG mean?",
+        a: "It means Outlook on the web saves the email as a file on your computer, and asks which file type to use. Download as EML gives a standard email file that opens in any mail app. Download as MSG gives an Outlook file. Choose EML if the file will be opened outside Outlook, shared or archived. Choose MSG only if you want an exact Outlook copy, for example as evidence.",
+      },
+      {
+        q: "Download as EML or MSG: what is the difference?",
+        a: "The difference is the file type, and with it who can open the file and how big it is. The .eml file is plain text, opens in Apple Mail, Thunderbird, Gmail and Outlook, and is usually several times smaller. The .msg file is Outlook's binary format: it opens in Outlook or a .msg viewer, and also keeps flags, categories and Exchange sender details. The message text and attachments are in both.",
       },
       {
         q: "Is .eml or .msg better for archiving?",
@@ -441,13 +449,19 @@ export const enContent = {
     ],
     body: (
       <>
-        <p>
-          <strong>EML vs MSG in one sentence:</strong> <code>.eml</code> is the standard,
-          plain-text email file that every mail app opens, and <code>.msg</code> is
-          Outlook&apos;s own binary file that keeps Outlook-only data. Both hold one email in one
-          file. Choose .eml to share or archive a message. Keep .msg to reopen it in Outlook or to
-          keep it as evidence.
-        </p>
+        <ul>
+          <li>
+            <strong>Which is better:</strong> <code>.eml</code> to share, archive or open outside
+            Outlook; <code>.msg</code> for an exact Outlook copy.
+          </li>
+          <li>
+            <strong>The difference:</strong> .eml is plain text that any mail app opens; .msg is{" "}
+            {L("/what-is-a-msg-file", "Outlook's own file")} with extra Outlook data.
+          </li>
+          <li>
+            <strong>How to convert:</strong> open the .msg in MsgLens and choose Export, Save as .eml.
+          </li>
+        </ul>
         <p>
           <Link
             href={localizedPath("/msg-to-eml", "en")}
@@ -658,6 +672,10 @@ export const enContent = {
           produces a MIME message with the body (as both plain text and HTML) and every
           attachment re-encoded as base64 parts, with inline images keeping their
           Content-ID so they still display in the body.
+        </p>
+        <p>
+          If the reader only needs to see or print the message, not open it in a mail app, a PDF
+          is simpler than either format: see {L("/convert-msg-to-pdf", "how to convert .msg to PDF")}.
         </p>
       </>
     ),

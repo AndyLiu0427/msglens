@@ -54,6 +54,8 @@ export const SITE = {
   /** The same parsers as a CLI and Node library (built from cli/). */
   npm: "https://www.npmjs.com/package/msglens-cli",
   contactEmail: "hello@msglens.app",
+  /** English-only direct contact line, under the drop zone and in the footer. A mailto: no request. */
+  directEmailLine: "Found a bug, or a file that will not open? Email me directly",
   /** Files larger than this are rejected before parsing to protect the tab. */
   maxFileBytes: 100 * 1024 * 1024,
   maxFiles: 200,

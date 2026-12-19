@@ -166,6 +166,16 @@ export function Viewer({ t, locale, intro, children }: ViewerProps) {
             progress={progress}
           />
           {errorBanner}
+          {locale === "en" && (
+            <p className="no-print text-center text-[13.5px] text-ink-subtle">
+              <a
+                href={`mailto:${SITE.contactEmail}?subject=${encodeURIComponent("MsgLens: bug or file that will not open")}`}
+                className="underline underline-offset-2 hover:text-ink"
+              >
+                {SITE.directEmailLine}
+              </a>
+            </p>
+          )}
         </div>
         {children}
       </>
